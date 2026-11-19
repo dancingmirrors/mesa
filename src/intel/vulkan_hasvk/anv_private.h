@@ -3547,14 +3547,15 @@ anv_image_dpb_address(const struct anv_image_view *iv,
       return addr;
 
    uint64_t offset_B;
-   uint32_t x_offset_sa = 0, y_offset_sa = 0;
+   uint32_t x_offset_sa = 0, y_offset_sa = 0, z_offset_sa = 0;
    isl_surf_get_image_offset_B_tile_sa(&iv->image->planes[0].primary_surface.isl,
                                        0,
                                        iv->vk.base_array_layer + arrayLayer,
                                        0,
                                        &offset_B,
                                        &x_offset_sa,
-                                       &y_offset_sa);
+                                       &y_offset_sa,
+                                       &z_offset_sa);
 
    return anv_address_add(addr, offset_B);
 }
